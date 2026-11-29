@@ -161,6 +161,36 @@ class prebullseye (
     }
     */
 
+    #purge jitsi
+    if ($::jitsi_group){
+      exec { 'purge jitsi':
+        command => '/usr/bin/apt remove --purge -y jicofo jitsi-meet jitsi-meet-prosody jitsi-meet-web jitsi-meet-web-config jitsi-videobridge2 prosody prosody-modules lua-ldap',
+        require   =>[
+                    Exec['deactivate groups and run puppet'],
+                    ],
+      }->
+      exec { 'purge jitsi passwords':
+        command => 'rm /etc/maadix/jicofo && rm /etc/maadix/jicofoauth && rm /etc/maadix/jitsivideobridge',
+        onlyif  => 'test -f /etc/maadix/jicofo',
+        path    => '/usr/bin:/bin',
+      }->
+      exec { 'purge prosody conf':
+        command => 'rm -r /etc/prosody',
+        onlyif  => 'test -d /etc/prosody',
+        path    => '/usr/bin:/bin',
+      }->
+      exec { 'purge jitsi conf':
+        command => 'rm -r /etc/jitsi',
+        onlyif  => 'test -d /etc/jitsi',
+        path    => '/usr/bin:/bin',
+      }->
+      exec { 'purge prosody var':
+        command => 'rm -r /var/lib/prosody',
+        onlyif  => 'test -d /var/lib/prosody',
+        path    => '/usr/bin:/bin',
+      }->
+    }
+
     #delete buster packages
     exec { 'delete buster packages':
       command   => "/bin/bash -c '$directory/delete_buster_packages.sh >> $directory/logs/prebullseye 2>&1'",
