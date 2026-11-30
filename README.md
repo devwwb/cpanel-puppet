@@ -43,6 +43,7 @@ Local puppet manifests for https://gitlab.com/MaadiX/maadix-cpanel
     ipv6
     prebookworm
     posbookworm
+    openvpn
 
 # Modules TODO
 

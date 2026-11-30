@@ -80,4 +80,7 @@ node default {
   include prebookworm
   include posbookworm
 
+  ## openvpn
+  include openvpn
+
 }
