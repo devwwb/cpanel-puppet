@@ -19,10 +19,10 @@ PATH="/root/vpn-tmp/${FILENAME}"
 
 echo "Build client conf"
 CONF=$(/usr/bin/cat /etc/maadix/scripts/openvpn_template)
-CA=$(/usr/bin/cat /etc/openvpn/${FQDN}/easy-rsa/pki/ca.crt)
-CRT=$(/usr/bin/cat /etc/openvpn/${FQDN}/easy-rsa/keys/issued/${USER}.crt)
-KEY=$(/usr/bin/cat /etc/openvpn/${FQDN}/easy-rsa/keys/private/${USER}.key)
-TA=$(/usr/bin/cat /etc/openvpn/${FQDN}/easy-rsa/pki/ta.key)
+CA=$(/usr/bin/cat /etc/openvpn/server/${FQDN}/easy-rsa/keys/ca.crt)
+CRT=$(/usr/bin/cat /etc/openvpn/server/${FQDN}/easy-rsa/keys/issued/${USER}.crt)
+KEY=$(/usr/bin/cat /etc/openvpn/server/${FQDN}/easy-rsa/keys/private/${USER}.key)
+TA=$(/usr/bin/cat /etc/openvpn/server/${FQDN}/easy-rsa/keys/ta.key)
 
 read -r -d '' CLIENT <<EOM
 <ca>
@@ -62,7 +62,7 @@ EOF
 
 echo "Delete temp conf and private key"
 #delete private key
-/usr/bin/rm /etc/openvpn/${FQDN}/easy-rsa/keys/private/${USER}.key
+/usr/bin/rm /etc/openvpn/server/${FQDN}/easy-rsa/keys/private/${USER}.key
 #delete temp file
 /usr/bin/rm $PATH
 

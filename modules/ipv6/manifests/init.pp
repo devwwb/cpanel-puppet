@@ -55,7 +55,7 @@ class ipv6 (
       if $facts['openvpn_enabled']{
         file_line{'openvpn server-ipv6':
           ensure  => present,
-          path    => "/etc/openvpn/${fqdn}.conf",
+          path    => "/etc/openvpn/server/${fqdn}.conf",
           line    => 'server-ipv6 fd42:42:42:42::/112',
           match   => '^server-ipv6.*$',
         }
@@ -140,7 +140,7 @@ class ipv6 (
       if $facts['openvpn_enabled']{
         file_line{'openvpn server-ipv6':
           ensure  => absent,
-          path    => "/etc/openvpn/${fqdn}.conf",
+          path    => "/etc/openvpn/server/${fqdn}.conf",
           match   => '^server-ipv6.*$',
           match_for_absence => true,
         }

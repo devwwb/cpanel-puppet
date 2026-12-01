@@ -42,7 +42,7 @@ class openvpn (
     #refresh crl
     exec { 'refresh crl':
       command     => "/bin/bash -c './easyrsa gen-crl'",
-      cwd         => "/etc/openvpn/${facts['networking']['fqdn']}/easy-rsa",
+      cwd         => "/etc/openvpn/server/${facts['networking']['fqdn']}/easy-rsa",
       logoutput   => true,
       path        => ['/usr/bin', '/usr/sbin', '/bin'],
       refreshonly => true,
@@ -52,7 +52,7 @@ class openvpn (
     #resync crl
     exec { 'resync crl':
       command     => "cp easy-rsa/keys/crl.pem crl.pem && chown nobody:nogroup crl.pem && cp easy-rsa/keys/crl.pem ../chroot/crl.pem && chown nobody:nogroup ../chroot/crl.pem",
-      cwd         => "/etc/openvpn/${facts['networking']['fqdn']}",
+      cwd         => "/etc/openvpn/server/${facts['networking']['fqdn']}",
       logoutput   => true,
       path        => ['/usr/bin', '/usr/sbin', '/bin'],
       refreshonly => true,

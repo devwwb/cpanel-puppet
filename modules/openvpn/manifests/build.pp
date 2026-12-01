@@ -9,7 +9,7 @@ define openvpn::build(
     #build cert
     exec { "build cert for ${uid}":
       command     => "/bin/bash -c './easyrsa --batch build-client-full ${uid} nopass'",
-      cwd         => "/etc/openvpn/${facts['networking']['fqdn']}/easy-rsa",
+      cwd         => "/etc/openvpn/server/${facts['networking']['fqdn']}/easy-rsa",
       logoutput   => true,
       path        => ['/usr/bin', '/usr/sbin', '/bin'],
     } ->

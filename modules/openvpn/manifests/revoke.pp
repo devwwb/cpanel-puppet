@@ -9,7 +9,7 @@ define openvpn::revoke(
     #revoke cert
     exec { "revoke cert for ${uid}":
       command     => "/bin/bash -c './easyrsa --batch revoke ${uid}'",
-      cwd         => "/etc/openvpn/${facts['networking']['fqdn']}/easy-rsa",
+      cwd         => "/etc/openvpn/server/${facts['networking']['fqdn']}/easy-rsa",
       logoutput   => true,
       path        => ['/usr/bin', '/usr/sbin', '/bin'],
       notify      => Exec['refresh crl'],
