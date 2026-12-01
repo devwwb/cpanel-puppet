@@ -188,7 +188,7 @@ class prebullseye (
         command => 'rm -r /var/lib/prosody',
         onlyif  => 'test -d /var/lib/prosody',
         path    => '/usr/bin:/bin',
-      }->
+      }
     }
 
     #delete buster packages
