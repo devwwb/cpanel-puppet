@@ -1,14 +1,15 @@
 define openvpn::build(
   $uid		= undef,
   $status	= undef,
+  $mail         = undef,
 ) {
 
   #build cert
-  if $status == 'pending'{
+  if $status == 'pending' and $mail {
 
     #build cert
     exec { "build cert for ${uid}":
-      command     => "/bin/bash -c './easyrsa --batch build-client-full ${uid} nopass'",
+      command     => "/bin/bash -c './easyrsa --batch --dn-mode=org --req-email=\"${mail}\" build-client-full ${uid} nopass'",
       cwd         => "/etc/openvpn/server/${facts['networking']['fqdn']}/easy-rsa",
       logoutput   => true,
       path        => ['/usr/bin', '/usr/sbin', '/bin'],

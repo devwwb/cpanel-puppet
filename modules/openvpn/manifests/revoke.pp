@@ -1,6 +1,7 @@
 define openvpn::revoke(
   $uid		= undef,
   $status	= undef,
+  $mail         = undef,
 ) {
 
   #revoke cert

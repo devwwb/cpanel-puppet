@@ -1,6 +1,7 @@
 define openvpn::renew(
   $uid		= undef,
   $status	= undef,
+  $mail         = undef,
 ) {
 
   #revoke cert

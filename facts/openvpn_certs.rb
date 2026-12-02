@@ -30,4 +30,20 @@ Facter.add(:openvpn_certs, :type => :aggregate ) do
     end
     users
   end
+
+  #mail
+  chunk(:mail) do
+    users = {}
+    if not allusers.nil?
+      allusers.each_line do |user|
+        mail=Facter::Util::Resolution.exec('ldapsearch -H ldapi:// -Y EXTERNAL -LLL -s base -b "uid=' + user.strip + ',ou=sshd,ou=People,dc=example,dc=tld" "(objectClass=person)" | grep mail: | sed "s|.*: \(.*\)|\1|"')
+        if not mail.empty?
+          users[user.strip] = {:mail => mail.strip}
+        else
+          users[user.strip] = {:mail => false}
+        end
+      end
+    end
+    users
+  end
 end
