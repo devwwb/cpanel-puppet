@@ -1,11 +1,11 @@
 #!/bin/bash
 
-#TODO
-#exit error if param not provided
-#exit error if uid not present in ldap ou=sshd,ou=People
-#exit error if user doesn't have authorizedService=openvpn
-#exit error if user email is not present
-#check $1 param
+
+#check arg
+if [ $# -eq 0 ]; then
+    >&2 echo "No uid provided"
+    exit 1
+fi
 
 #params
 USER=$1
@@ -15,6 +15,21 @@ USERMAIL=`ldapsearch -Q -Y EXTERNAL -H ldapi:// -b $USERDN -s base | awk -F ": "
 FILENAME="${USER}-${FQDN}.ovpn"
 PATH="/root/vpn-tmp/${FILENAME}"
 
+#check usermail is valid
+regex="^(([A-Za-z0-9]+((\.|\-|\_|\+)?[A-Za-z0-9]?)*[A-Za-z0-9]+)|[A-Za-z0-9]+)@(([A-Za-z0-9]+)+((\.|\-|\_)?([A-Za-z0-9]+)+)*)+\.([A-Za-z]{2,})+$"
+if [ "$USERMAIL" = "" ]; then
+  echo "Mail emty"
+  exit 1
+else
+  if [[ $USERMAIL =~ ${regex} ]]; then
+    echo "Mail valid"
+  else
+    echo "Mail invalid $USERMAIL"
+    exit 1
+  fi
+fi
+
+#debug
 #echo "$USER $FQDN $USERMAIL $FILENAME $PATH"
 
 echo "Build client conf"
@@ -66,8 +81,4 @@ echo "Delete temp conf and private key"
 #delete temp file
 /usr/bin/rm $PATH
 
-#send link
-#echo "Send link to download"
-#cd /usr/share/mxcp/maadix-cpanel/
-#/usr/bin/sudo -u mxcp /usr/share/mxcp/venv3/bin/python3 manage.py vpn_mail --type download --uid ${USER}
 
