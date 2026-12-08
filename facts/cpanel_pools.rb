@@ -15,7 +15,7 @@ Facter.add(:cpanel_pools, :type => :aggregate ) do
       if not pool.empty?
         vhosts[pool] = {:pool => pool}
       else
-        vhosts[pool] = {:pool => 'www'}
+        vhosts['www'] = {:pool => 'www'}
       end
     end
     vhosts
