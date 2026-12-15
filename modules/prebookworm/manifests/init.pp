@@ -165,7 +165,7 @@ class prebookworm (
     #purge jitsi
     if ($::jitsi_group){
       exec { 'purge jitsi':
-        command => '/usr/bin/apt remove --purge -y jicofo jitsi-meet jitsi-meet-prosody jitsi-meet-web jitsi-meet-web-config ji>
+        command => '/usr/bin/apt remove --purge -y jicofo jitsi-meet jitsi-meet-prosody jitsi-meet-web jitsi-meet-web-config jitsi-videobridge2 prosody prosody-modules lua-ldap',
         require   =>[
                     Exec['deactivate groups and run puppet'],
                     ],
