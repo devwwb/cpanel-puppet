@@ -19,7 +19,7 @@ define domains::pools(
   $onion                = undef,
 ) {
 
-  if $pool != 'www' {
+  if $pool != 'fpmwww' {
 
     #create user
     user { $pool:

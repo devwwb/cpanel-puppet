@@ -61,7 +61,7 @@ Facter.add(:cpanel_vhosts, :type => :aggregate ) do
       if not pool.empty?
         vhosts[domain.strip] = {:pool => pool}
       else
-        vhosts[domain.strip] = {:pool => 'www'}
+        vhosts[domain.strip] = {:pool => 'fpmwww'}
       end
     end
     vhosts
@@ -75,7 +75,7 @@ Facter.add(:cpanel_vhosts, :type => :aggregate ) do
       if File.directory?(webroot)
         gid = File.stat(webroot).gid
         if gid==33
-          oldpool = 'www'
+          oldpool = 'fpmwww'
         else
           oldpool = Etc.getgrgid(gid).name
         end

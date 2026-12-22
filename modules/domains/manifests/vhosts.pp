@@ -26,7 +26,7 @@ define domains::vhosts(
   ## webroot. owner, group, and perms
   #webroot folder group
   case $pool {
-    'www':  {
+    'fpmwww':  {
        $group = 'www-data'
     }
     default:  {
@@ -34,7 +34,7 @@ define domains::vhosts(
     }
   }
   case $oldpool {
-    'www':  {
+    'fpmwww':  {
        $oldgroup = 'www-data'
     }
     default:  {

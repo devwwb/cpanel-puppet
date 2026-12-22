@@ -28,7 +28,7 @@ define domains::cms(
 
     #webroot folder group
     case $pool {
-      'www':  {
+      'fpmwww':  {
          $group = 'www-data'
       }
       default:  {

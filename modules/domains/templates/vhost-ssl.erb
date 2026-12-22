@@ -29,8 +29,14 @@
         SSLCertificateChainFile /etc/letsencrypt/live/<%= @domain -%>/chain.pem
         SSLCACertificatePath    /etc/ssl/certs
 
+<% if @pool == 'fpmwww' -%>
+        <FilesMatch "\.(php[0-9]*|phar|phtml|phps)$">
+          Require all denied
+        </FilesMatch>
+<% else %>
         <FilesMatch .php>
           SetHandler "proxy:unix:/run/php/<%= @pool %>-fpm.sock|fcgi://localhost"
         </FilesMatch>
+<% end -%>
 
 </VirtualHost>

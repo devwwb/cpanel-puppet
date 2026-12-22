@@ -25,6 +25,12 @@ server {
         try_files $uri $uri/ /index.php?$query_string;
     }
 
+<% if @pool == 'fpmwww' -%>
+    #php Never execute or serve PHP files
+    location ~* \.(php[0-9]*|phar|phtml|phps)$ {
+       deny all;
+    }
+<% else -%>
     #php
     location ~ \.php$ {
         # Allow burst of 20 extra requests; nodelay processes them immediately
@@ -42,6 +48,7 @@ server {
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         include fastcgi_params;
     }
+<% end -%>
 
     #deny rules
     include /etc/nginx/includes/deny-rules;
